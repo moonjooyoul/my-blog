@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Blog</title>
+  <script>
+    // 첫 화면이 그려지기 전에 테마 적용 (깜빡임 방지)
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="post">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="./">My Blog</a>
+      <button class="theme-toggle" type="button" aria-label="테마 전환">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article id="post" aria-live="polite">
+      <p class="message">불러오는 중…</p>
+    </article>
+    <nav class="post-nav" aria-label="글 이동">
+      <a href="./">← 목록으로</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 My Blog</div>
+  </footer>
+</body>
+</html>
