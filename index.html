@@ -4,39 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="마크다운으로 쓰는 개인 블로그">
+  <meta name="theme-color" content="#05050a">
   <title>My Blog</title>
   <script>
-    // 첫 화면이 그려지기 전에 테마 적용 (깜빡임 방지)
+    // 첫 화면이 그려지기 전에 네온 팔레트 적용 (깜빡임 방지)
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved === 'matrix' ? 'matrix' : 'cyber';
     })();
   </script>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="list">
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-title" href="./">My Blog</a>
-      <button class="theme-toggle" type="button" aria-label="테마 전환">☾</button>
-    </div>
-  </header>
+  <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <a class="logo" href="./">MY_BLOG<span class="cursor" aria-hidden="true">_</span></a>
+        <button class="theme-toggle" type="button" aria-label="네온 색상 바꾸기">◐</button>
+      </header>
+      <p class="tagline">생각과 배움을 기록하는 공간</p>
 
-  <main class="container">
-    <section class="intro">
-      <h1>안녕하세요 👋</h1>
-      <p>생각과 배움을 기록하는 공간입니다.</p>
-    </section>
-    <section id="post-list" aria-label="글 목록" aria-live="polite">
-      <p class="message">불러오는 중…</p>
-    </section>
-  </main>
+      <nav class="sidebar-section" aria-label="태그">
+        <h2 class="sidebar-heading">// 태그</h2>
+        <ul id="tag-list" class="tag-nav"></ul>
+      </nav>
 
-  <footer class="site-footer">
-    <div class="container">© 2026 My Blog</div>
-  </footer>
+      <footer class="sidebar-footer">© 2026 My Blog</footer>
+    </aside>
+
+    <main id="content" class="main">
+      <section class="hero">
+        <p class="prompt"><span class="prompt-sign">&gt;</span> hello_world</p>
+        <h1 class="hero-title">안녕하세요 <span class="neon-2">👋</span></h1>
+        <p class="hero-desc">HTML, CSS, JavaScript로 만든 블로그입니다. 매일 배운 것을 기록합니다.</p>
+      </section>
+
+      <p id="filter-status" class="filter-status" hidden></p>
+
+      <section id="post-list" aria-label="글 목록" aria-live="polite">
+        <p class="message">불러오는 중…</p>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

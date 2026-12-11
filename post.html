@@ -3,38 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05050a">
   <title>My Blog</title>
   <script>
-    // 첫 화면이 그려지기 전에 테마 적용 (깜빡임 방지)
+    // 첫 화면이 그려지기 전에 네온 팔레트 적용 (깜빡임 방지)
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved === 'matrix' ? 'matrix' : 'cyber';
     })();
   </script>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="post">
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-title" href="./">My Blog</a>
-      <button class="theme-toggle" type="button" aria-label="테마 전환">☾</button>
-    </div>
-  </header>
+  <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <a class="logo" href="./">MY_BLOG<span class="cursor" aria-hidden="true">_</span></a>
+        <button class="theme-toggle" type="button" aria-label="네온 색상 바꾸기">◐</button>
+      </header>
+      <a class="back-link" href="./">← 목록으로</a>
 
-  <main class="container">
-    <article id="post" aria-live="polite">
-      <p class="message">불러오는 중…</p>
-    </article>
-    <nav class="post-nav" aria-label="글 이동">
-      <a href="./">← 목록으로</a>
-    </nav>
-  </main>
+      <nav class="sidebar-section toc" aria-label="목차" hidden>
+        <h2 class="sidebar-heading">// 목차</h2>
+        <ol id="toc"></ol>
+      </nav>
 
-  <footer class="site-footer">
-    <div class="container">© 2026 My Blog</div>
-  </footer>
+      <footer class="sidebar-footer">© 2026 My Blog</footer>
+    </aside>
+
+    <main id="content" class="main">
+      <article id="post" aria-live="polite">
+        <p class="message">불러오는 중…</p>
+      </article>
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">← 목록으로 돌아가기</a>
+      </nav>
+    </main>
+  </div>
 </body>
 </html>
